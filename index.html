@@ -1,0 +1,529 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Breena BnB in Harmelia, Edenvale. Explore the property and enquire about your stay.">
+<title>Breena BnB | A Garden Stay in Edenvale</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#183d32;
+  --deep:#102b24;
+  --gold:#bd9b62;
+  --cream:#f7f5ef;
+  --muted:#737b73;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:#26352e;background:var(--cream);line-height:1.65}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.2}
+.container{width:min(1160px,90%);margin:auto}
+.section{padding:90px 0}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
+.section-intro{max-width:680px;margin-bottom:42px}
+.section-intro p{color:var(--muted);margin-top:15px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;background:var(--green);color:white;border:1px solid var(--green);font-size:13px;font-weight:700;transition:.25s;cursor:pointer}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#172e25}
+.btn-outline{background:transparent;border-color:white;color:white}
+
+.topbar{background:var(--deep);color:#eee9dc;font-size:12px;padding:9px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.97);border-bottom:1px solid #e7e3d9;backdrop-filter:blur(12px)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{color:var(--green);font-family:'Playfair Display',serif;font-size:27px;font-weight:700;line-height:1}
+.brand small{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:7px}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;font-weight:600}
+.nav-links a:hover{color:var(--gold)}
+.menu-toggle{display:none;border:0;background:none;color:var(--green);font-size:27px;cursor:pointer}
+
+.hero{
+  min-height:680px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(9,32,25,.84),rgba(9,32,25,.35)),
+    url('https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/dcfe558f.jpg?impolicy=resizecrop&rw=1200&ra=fit') center/cover;
+}
+.hero-content{max-width:690px;padding:100px 0}
+.hero h1{font-size:clamp(43px,7vw,76px);line-height:1.08;margin:18px 0}
+.hero p{max-width:530px;color:#eee;font-size:16px;margin-bottom:30px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero-note{margin-top:35px;font-size:12px;color:#e6e2d8;letter-spacing:1px}
+
+.highlights{background:white;padding:27px 0;border-bottom:1px solid #eee9df}
+.highlight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.highlight-grid strong{display:block;color:var(--green);font-size:14px}
+.highlight-grid span{font-size:11px;color:var(--muted)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-photo{height:470px}
+.about-photo img{height:100%}
+.about-copy p{color:var(--muted);margin-top:18px}
+.about-copy .btn{margin-top:25px}
+.about-note{border-left:3px solid var(--gold);padding:13px 18px;margin-top:25px;background:#efede5;font-size:13px}
+
+/* OUTSIDE AND GARDEN */
+.outside{background:var(--deep);color:white}
+.outside .section-intro p{color:#c8d0c9}
+.outside-feature{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
+.outside-main{min-height:440px;position:relative;overflow:hidden}
+.outside-main img{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+.outside-main:hover img{transform:scale(1.03)}
+.outside-main:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.outside-caption{position:absolute;bottom:0;left:0;z-index:2;padding:30px}
+.outside-caption h3{font-size:30px}
+.outside-caption p{font-size:13px;color:#eee}
+.outside-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.outside-photo{position:relative;min-height:210px;overflow:hidden}
+.outside-photo img{height:100%;min-height:210px;transition:transform .5s}
+.outside-photo:hover img{transform:scale(1.04)}
+.outside-photo span{position:absolute;bottom:0;left:0;right:0;padding:15px 17px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;font-size:13px;font-weight:600}
+.outside-bottom{margin-top:18px;height:280px;overflow:hidden}
+.outside-bottom img{height:100%}
+.outside-note{font-size:11px;color:#b9c8be;margin-top:18px}
+
+.rooms{background:#eeece4}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room-card{background:white;overflow:hidden}
+.room-card img{height:235px;transition:transform .5s}
+.room-card:hover img{transform:scale(1.04)}
+.room-image{overflow:hidden}
+.room-body{padding:25px}
+.room-body h3{font-size:23px;color:var(--green)}
+.room-body p{color:var(--muted);font-size:13px;margin:10px 0 18px}
+.room-body a{color:var(--green);font-weight:700;font-size:12px}
+.room-label{display:inline-block;color:#8b7044;background:#f4efe5;padding:5px 10px;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}
+.feature{border-top:1px solid #d9d5c9;padding-top:22px}
+.feature-number{color:var(--gold);font-size:12px;letter-spacing:2px}
+.feature h3{color:var(--green);font-size:23px;margin:10px 0}
+.feature p{color:var(--muted);font-size:13px}
+
+.gallery{background:#eeece4}
+.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.gallery-grid img{height:100%}
+.gallery-grid .large{grid-row:span 2}
+
+.booking{background:#eae8df}
+.booking-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.booking-copy p{color:var(--muted);margin-top:18px}
+.booking-copy .contact-line{margin-top:25px;color:var(--green);font-weight:700}
+.booking-form{background:white;padding:35px;box-shadow:0 15px 45px rgba(22,44,34,.07)}
+.booking-form h3{font-size:26px;color:var(--green);margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#59645c}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #deded6;background:#fbfaf7;color:#26352e;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.booking-form button{width:100%;margin-top:20px}
+.form-help{font-size:11px;color:var(--muted);margin-top:12px}
+
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.location-panel{background:#eeece4;padding:35px}
+.location-panel p{color:var(--muted);margin-top:15px}
+.map-frame{width:100%;height:340px;border:0}
+
+footer{background:#102b24;color:white;padding:55px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:40px}
+footer h3{font-size:24px;margin-bottom:15px}
+footer p,footer a{color:#c7d0c8;font-size:13px}
+footer a:hover{color:var(--gold)}
+.footer-links{display:flex;flex-direction:column;gap:9px}
+.footer-bottom{border-top:1px solid #355047;padding-top:20px;font-size:11px;color:#aab9af}
+.disclaimer{margin-top:20px;padding:15px;border:1px solid #53645b;color:#c7d0c8;font-size:11px}
+
+@media(max-width:850px){
+  .nav-links{display:none;position:absolute;top:82px;left:0;right:0;background:var(--cream);padding:25px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid #ddd}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .nav-cta{display:none}
+  .about-grid,.booking-grid,.location-grid{grid-template-columns:1fr;gap:35px}
+  .room-grid{grid-template-columns:1fr 1fr}
+  .outside-feature{grid-template-columns:1fr}
+  .outside-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+}
+@media(max-width:600px){
+  .section{padding:68px 0}
+  .hero{min-height:590px}
+  .hero-content{padding:75px 0}
+  .highlight-grid{grid-template-columns:1fr 1fr}
+  .room-grid,.features-grid{grid-template-columns:1fr}
+  .outside-main{min-height:300px}
+  .outside-side{grid-template-columns:1fr}
+  .outside-photo{height:220px}
+  .outside-bottom{height:210px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+  .gallery-grid .large{grid-row:auto;grid-column:span 2}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .booking-form{padding:23px}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .topbar .container{justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Harmelia · Edenvale · Gauteng</span>
+    <span>WhatsApp: 074 198 2097</span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">Breena BnB<small>A Garden Stay</small></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Our Story</a>
+      <a href="#outside">Outside & Garden</a>
+      <a href="#rooms">Accommodation</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a href="#booking" class="btn nav-cta">Book Your Stay</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Welcome to Breena BnB</div>
+      <h1>A peaceful stay.<br>A warmer welcome.</h1>
+      <p>Discover a welcoming guest-house experience in Harmelia, Edenvale. A comfortable place to unwind, whether you are visiting for business, travel or a relaxing getaway.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-gold">Book Your Stay</a>
+        <a href="#outside" class="btn btn-outline">Explore the Property</a>
+      </div>
+      <div class="hero-note">A GUEST HOUSE IN EDENVALE, GAUTENG</div>
+    </div>
+  </div>
+</section>
+
+<section class="highlights">
+  <div class="container highlight-grid">
+    <div><strong>Garden Setting</strong><span>A welcoming outdoor atmosphere</span></div>
+    <div><strong>Comfortable Rooms</strong><span>Accommodation options</span></div>
+    <div><strong>Harmelia, Edenvale</strong><span>Convenient Gauteng location</span></div>
+    <div><strong>Personal Enquiries</strong><span>Contact the guest house</span></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-photo">
+      <img src="https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/786735e6.jpg?impolicy=resizecrop&rw=1200&ra=fit" alt="Breena BnB accommodation photograph" loading="lazy">
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">The Breena Experience</div>
+      <h2>A little space to feel at home.</h2>
+      <p>Breena BnB is a guest house in Harmelia, Edenvale, with a welcoming garden-inspired identity.</p>
+      <p>Whether your visit is short or extended, get in touch to enquire about accommodation options and arrangements available for your dates.</p>
+      <div class="about-note">Looking for an extended stay? Ask about available longer-term accommodation arrangements.</div>
+      <a href="#booking" class="btn">Enquire About Your Stay</a>
+    </div>
+  </div>
+</section>
+
+<section class="section outside" id="outside">
+  <div class="container">
+    <div class="section-intro">
+      <div class="eyebrow">Outside & Garden</div>
+      <h2>Discover a hidden garden retreat.</h2>
+      <p>Explore the outdoor spaces, tropical greenery and relaxing atmosphere associated with Breena BnB.</p>
+    </div>
+
+    <div class="outside-feature">
+      <div class="outside-main">
+        <img src="https://www.sa-venues.com/visit/breenabnb/02g.jpg" alt="Tropical garden pathway at Breena BnB" loading="lazy">
+        <div class="outside-caption">
+          <h3>A Garden Escape</h3>
+          <p>Discover the property's lush outdoor surroundings.</p>
+        </div>
+      </div>
+
+      <div class="outside-side">
+        <div class="outside-photo">
+          <img src="https://www.sa-venues.com/visit/breenabnb/16g.jpg" alt="Thatched garden lapa at Breena BnB" loading="lazy">
+          <span>The Garden Lapa</span>
+        </div>
+        <div class="outside-photo">
+          <img src="https://www.sleeping-out.co.za/ftp/gallery/breenabnb-22078-192493.jpg" alt="Swimming pool at Breena BnB" loading="lazy">
+          <span>Swimming Pool</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="outside-bottom">
+      <img src="https://www.sa-venues.com/visit/breenabnb/17g.jpg" alt="Courtyard walkway surrounded by tropical plants at Breena BnB" loading="lazy">
+    </div>
+
+    <p class="outside-note">Photographs sourced from public accommodation listings. Owner approval is required before commercial publication.</p>
+  </div>
+</section>
+
+<section class="section rooms" id="rooms">
+  <div class="container">
+    <div class="section-intro">
+      <div class="eyebrow">Your Accommodation</div>
+      <h2>Find a room for your stay.</h2>
+      <p>Explore accommodation photographs and contact Breena BnB directly to confirm room options, rates and availability.</p>
+    </div>
+
+    <div class="room-grid">
+      <article class="room-card">
+        <div class="room-image"><img src="https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/d64da2ec.jpg?impolicy=resizecrop&rw=1200&ra=fit" alt="Breena BnB room photograph" loading="lazy"></div>
+        <div class="room-body">
+          <span class="room-label">Accommodation</span>
+          <h3>Guest Rooms</h3>
+          <p>Ask about available en-suite room options and the facilities included with your stay.</p>
+          <a href="#booking">ENQUIRE ABOUT THIS ROOM →</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <div class="room-image"><img src="https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/0b602954.jpg?impolicy=resizecrop&rw=1200&ra=fit" alt="Breena BnB bedroom photograph" loading="lazy"></div>
+        <div class="room-body">
+          <span class="room-label">Special Stay</span>
+          <h3>Honeymoon Suite</h3>
+          <p>Contact the guest house to ask about the honeymoon suite and current availability.</p>
+          <a href="#booking">ENQUIRE ABOUT THIS ROOM →</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <div class="room-image"><img src="https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/a6f47b48.jpg?impolicy=resizecrop&rw=1200&ra=fit" alt="Breena BnB accommodation photograph" loading="lazy"></div>
+        <div class="room-body">
+          <span class="room-label">Accommodation</span>
+          <h3>Additional Options</h3>
+          <p>Ask about other room types and accommodation arrangements for your travel needs.</p>
+          <a href="#booking">ENQUIRE ABOUT THIS ROOM →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-intro">
+      <div class="eyebrow">A Welcoming Stay</div>
+      <h2>More than just a place to sleep.</h2>
+      <p>Contact the team to confirm the facilities and services available during your visit.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature"><span class="feature-number">01 / SETTLE IN</span><h3>Comfortable Accommodation</h3><p>Ask about en-suite rooms, bedding arrangements and in-room facilities.</p></div>
+      <div class="feature"><span class="feature-number">02 / UNWIND</span><h3>Garden Atmosphere</h3><p>Discover the property's garden setting and ask about its outdoor spaces.</p></div>
+      <div class="feature"><span class="feature-number">03 / MAKE PLANS</span><h3>Stay Arrangements</h3><p>Enquire about breakfast, meals, airport transfers and longer stays where available.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-intro">
+      <div class="eyebrow">A Glimpse of Breena</div>
+      <h2>Explore the property.</h2>
+      <p>View photographs associated with Breena BnB's public accommodation listings.</p>
+    </div>
+    <div class="gallery-grid">
+      <img class="large" src="https://www.sa-venues.com/visit/breenabnb/02g.jpg" alt="Breena BnB garden pathway" loading="lazy">
+      <img src="https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/786735e6.jpg?impolicy=resizecrop&rw=900&ra=fit" alt="Breena BnB room" loading="lazy">
+      <img src="https://www.sa-venues.com/visit/breenabnb/16g.jpg" alt="Breena BnB lapa" loading="lazy">
+      <img src="https://images.trvl-media.com/lodging/17000000/16300000/16298600/16298596/0b602954.jpg?impolicy=resizecrop&rw=900&ra=fit" alt="Breena BnB bedroom" loading="lazy">
+      <img src="https://www.sleeping-out.co.za/ftp/gallery/breenabnb-22078-192493.jpg" alt="Breena BnB swimming pool" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="container booking-grid">
+    <div class="booking-copy">
+      <div class="eyebrow">Plan Your Visit</div>
+      <h2>Let's plan your stay.</h2>
+      <p>Send an accommodation enquiry directly to Breena BnB. Share your preferred dates and room requirements.</p>
+      <p class="contact-line">WhatsApp: 074 198 2097</p>
+      <p>Email: breenabnb@gmail.com</p>
+      <p>29 Breena Street, Harmelia, Edenvale, Gauteng, South Africa</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+      <h3>Booking Enquiry</h3>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="guestName">Your name</label>
+          <input id="guestName" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="field">
+          <label for="checkIn">Check-in date</label>
+          <input id="checkIn" type="date" required>
+        </div>
+        <div class="field">
+          <label for="checkOut">Check-out date</label>
+          <input id="checkOut" type="date" required>
+        </div>
+        <div class="field">
+          <label for="guests">Number of guests</label>
+          <select id="guests" required>
+            <option value="">Select guests</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="roomType">Accommodation preference</label>
+          <select id="roomType">
+            <option>Any available room</option>
+            <option>Guest room</option>
+            <option>Honeymoon suite</option>
+            <option>Other accommodation</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="message">Additional information</label>
+          <textarea id="message" rows="3" placeholder="Tell us about your stay (optional)"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-gold" type="submit">Send Booking Enquiry via WhatsApp</button>
+      <p class="form-help">This sends an enquiry message through WhatsApp. Your dates are not reserved until the guest house confirms availability.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="location">
+  <div class="container location-grid">
+    <div>
+      <div class="eyebrow">Find Breena BnB</div>
+      <h2>In the heart of Harmelia, Edenvale.</h2>
+      <p style="color:var(--muted);margin-top:18px">Find the guest house at 29 Breena Street, Harmelia, Edenvale, Gauteng, South Africa. Contact the property if you need help arranging your arrival.</p>
+      <a class="btn" style="margin-top:25px" href="https://www.google.com/maps/search/?api=1&query=29+Breena+Street+Harmelia+Edenvale+South+Africa" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+    <div class="location-panel">
+      <h3 style="font-size:25px;color:var(--green)">Visit Us</h3>
+      <p>29 Breena Street<br>Harmelia, Edenvale<br>Gauteng, South Africa</p>
+      <p><strong>WhatsApp:</strong> 074 198 2097</p>
+      <p><strong>Email:</strong> breenabnb@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Breena BnB</h3>
+        <p>A garden-inspired guest-house concept in Harmelia, Edenvale.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links">
+          <a href="#about">Our Story</a>
+          <a href="#outside">Outside & Garden</a>
+          <a href="#rooms">Accommodation</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#booking">Booking Enquiry</a>
+        </div>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-links">
+          <a href="https://wa.me/27741982097" target="_blank" rel="noopener">WhatsApp: 074 198 2097</a>
+          <a href="mailto:breenabnb@gmail.com">breenabnb@gmail.com</a>
+          <span>Harmelia, Edenvale, Gauteng</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Breena BnB website concept.
+      <div class="disclaimer">
+        Independent website concept created for demonstration purposes.
+        This is not the official Breena BnB website and has not been
+        commissioned, approved or endorsed by the business. Publicly
+        available photographs and information are included for concept
+        presentation only. All photographs, business details, branding
+        and content must be reviewed and approved by the owner before
+        commercial publication. The enquiry form does not confirm
+        bookings or store customer data.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+
+menuToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    navLinks.classList.remove('open');
+  });
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('checkIn').min=today;
+
+document.getElementById('checkIn').addEventListener('change',function(){
+  document.getElementById('checkOut').min=this.value;
+});
+
+document.getElementById('bookingForm').addEventListener('submit',function(event){
+  event.preventDefault();
+
+  const name=document.getElementById('guestName').value.trim();
+  const checkIn=document.getElementById('checkIn').value;
+  const checkOut=document.getElementById('checkOut').value;
+  const guests=document.getElementById('guests').value;
+  const room=document.getElementById('roomType').value;
+  const message=document.getElementById('message').value.trim();
+
+  if(checkOut<=checkIn){
+    alert('Please select a check-out date after your check-in date.');
+    return;
+  }
+
+  const enquiry=
+    'Hello Breena BnB, I would like to enquire about a stay.\n\n'+
+    'Name: '+name+'\n'+
+    'Check-in: '+checkIn+'\n'+
+    'Check-out: '+checkOut+'\n'+
+    'Guests: '+guests+'\n'+
+    'Accommodation preference: '+room+'\n'+
+    'Additional information: '+(message||'None')+
+    '\n\nPlease let me know about availability and rates. Thank you.';
+
+  window.open(
+    'https://wa.me/27741982097?text='+encodeURIComponent(enquiry),
+    '_blank'
+  );
+});
+</script>
+
+</body>
+</html>
